@@ -348,10 +348,10 @@ sudo -u postgres psql -c "CREATE DATABASE timecapsule OWNER timecapsule;"
 ```bash
 psql -h localhost -U timecapsule -d timecapsule -c "SELECT 1;"
 ```
-![alt text](image-6.png)
+![alt text](./lab2/image-6.png)
 определяет, кто, откуда и каким способом может подключаться к PostgreSQL
-![alt text](image-4.png)
-![alt text](image-5.png)
+![alt text](./lab2/image-4.png)
+![alt text](./lab2/image-5.png)
 psql -h localhost -U timecapsule -d timecapsule -c "SELECT 1;
 
 ### Объяснение pg_hba.conf
@@ -416,13 +416,13 @@ php bin/init-db.php
 
 Скрипт вернул сообщение `Database is ready`.
 
-![alt text](image-9.png)
+![alt text](./lab2/image-9.png)
 git clone/ls -la в /var/www/timecapsule
 
-![alt text](image-8.png)
+![alt text](./lab2/image-8.png)
 права .env и storage
 
-![alt text](image-7.png)
+![alt text](./lab2/image-7.png)
 composer install и php bin/init-db.php с Database is ready
 
 ### Ответ: `.env`, публичный репозиторий и безопасность
@@ -485,12 +485,12 @@ sudo systemctl restart nginx
 
 Приложение стало доступно по публичному адресу EC2. Endpoint `/health` вернул JSON со статусами приложения и базы данных.
 
-![alt text](image-11.png)
+![alt text](./lab2/image-11.png)
 sudo nginx -t, syntax is ok/test is successful
-![alt text](image-12.png)
-![alt text](image-13.png)
+![alt text](./lab2/image-12.png)
+![alt text](./lab2/image-13.png)
 страница входа TimeCapsule в браузере
-![alt text](image-14.png)
+![alt text](./lab2/image-14.png)
 /health с "status":"ok" и "db":"ok"
 
 ### Назначение директив nginx
@@ -529,7 +529,7 @@ sudo systemctl reload php-fpm
 2. `composer install` приводит папку `vendor` к версиям, указанным в `composer.lock`.
 3. `php bin/init-db.php` создаёт недостающие таблицы, если новая версия их требует.
 4. `systemctl reload php-fpm` перезагружает рабочие PHP-процессы без остановки nginx.
-![alt text](image-15.png)
+![alt text](./lab2/image-15.png)
 ручной деплой — git pull, composer install, Database is ready, reload php-fpm
 
 ### Ответ: риск во время git pull
@@ -545,7 +545,7 @@ sudo systemctl reload php-fpm
 ### Проверка приложения
 
 Перед выпуском новой версии был зарегистрирован пользователь и создана капсула с датой открытия в будущем. Это позволило проверить, что данные PostgreSQL и пользовательские файлы не пропадают после обновления исходного кода.
-![alt text](image-16.png)
+![alt text](./lab2/image-16.png)
 созданная капсула в списке пользователя
 
 ### Выпуск рабочей версии
@@ -559,8 +559,8 @@ git push
 ```
 
 На EC2 был выполнен ручной деплой. После обновления подпись автора появилась в приложении, при этом созданная ранее капсула сохранилась.
-![alt text](image-17.png)
-![alt text](image-18.png)
+![alt text](./lab2/image-17.png)
+![alt text](./lab2/image-18.png)
 страница TimeCapsule с видимой подписью автора в footer
 
 ### Намеренная поломка
@@ -580,12 +580,12 @@ git push
 ```
 
 После ручного деплоя главная страница начала возвращать ошибку `500 Internal Server Error`.
-![alt text](image-20.png)
+![alt text](./lab2/image-20.png)
 ошибка 500 после деплоя версии с синтаксической ошибкой
 
 Endpoint `/health` был проверен отдельно. Он проверяет доступность отдельного маршрута приложения и соединение с базой данных, но не является полной проверкой всех пользовательских сценариев и шаблонов.
 
-![alt text](image-21.png)
+![alt text](./lab2/image-21.png)
 фактический ответ /health после поломки
 
 ### Откат версии
@@ -608,11 +608,11 @@ sudo systemctl reload php-fpm
 ```
 
 Главная страница снова стала доступна, подпись автора осталась, а созданная ранее капсула не исчезла.
-![alt text](image-22.png)
+![alt text](./lab2/image-22.png)
 git revert --no-edit HEAD и git push в локальном терминале
-![alt text](image-23.png)
+![alt text](./lab2/image-23.png)
 успешный финальный ручной деплой после revert
-![alt text](image-24.png)
+![alt text](./lab2/image-24.png)
 восстановленная главная страница с подписью автора
 
 ### Ответ: почему `/health` может вернуть ok, когда главная страница не работает
@@ -673,8 +673,6 @@ docs/adr/0001-deploy-method.md
 Ссылка на ADR после добавления файла:
 
 [ADR-0001. Ручной способ деплоя](docs/adr/0001-deploy-method.md)
-
-<!-- ВСТАВИТЬ СКРИНШОТ 36: GitHub/VS Code с файлом docs/adr/0001-deploy-method.md. Например: images/advanced-adr.jpg -->
 
 ---
 

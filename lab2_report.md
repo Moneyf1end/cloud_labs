@@ -295,11 +295,11 @@ git --version
 ```
 
 В результате была установлена PHP 8.4, а команда `php -m | grep pdo_pgsql` вернула `pdo_pgsql`.
-![alt text](image-2.png)
-![alt text](image-1.png)
-![alt text](image.png)
+![alt text](./lab2/image-2.png)
+![alt text](./lab2/image-1.png)
+![alt text](./lab2/image.png)
 
-![alt text](image-3.png)
+![alt text](./lab2/image-3.png)
 SSH и systemctl status nginx, Active: active (running)
 
 
@@ -642,18 +642,12 @@ git revert --no-edit HEAD и git push в локальном терминале
 - получение сервером кода по HTTPS (`git pull`);
 - локальный компьютер разработчика, который выполняет `git push` и подключается к EC2 по SSH для ручного деплоя.
 
-<!-- ВСТАВИТЬ СКРИНШОТ 35: собственная схема архитектуры из draw.io. Например: docs/architecture.png -->
-
-После создания схемы поместите изображение в репозиторий:
-
 ```text
 docs/architecture.png
 ```
 
-Тогда вместо комментария выше можно использовать отображение изображения в README:
-
 ```markdown
-![Архитектура развёртывания TimeCapsule](docs/architecture.png)
+![Архитектура развёртывания TimeCapsule](./timecapsule_aws_architecture.png)
 ```
 
 ### ADR

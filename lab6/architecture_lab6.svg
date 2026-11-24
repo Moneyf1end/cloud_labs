@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1040" viewBox="0 0 1400 1040" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+</defs>
+<rect width="1400" height="1040" fill="#ffffff"/>
+<text x="20" y="30" font-size="20" font-weight="700" fill="#0f172a">Рисунок 6.1. TimeCapsule: балансировщик, группа Auto Scaling и сессии в DynamoDB (ЛР6)</text>
+
+<rect x="20" y="150" width="200" height="70" rx="8" fill="#f1f5f9" stroke="#64748b"/>
+<text x="120" y="180" font-size="15" font-weight="600" text-anchor="middle">Мой компьютер</text>
+<text x="120" y="200" font-size="12" text-anchor="middle" fill="#475569">SSH (My IP)</text>
+<rect x="20" y="300" width="200" height="70" rx="8" fill="#f1f5f9" stroke="#64748b"/>
+<text x="120" y="330" font-size="15" font-weight="600" text-anchor="middle">Пользователи</text>
+<text x="120" y="350" font-size="12" text-anchor="middle" fill="#475569">браузер, HTTP 80</text>
+<rect x="20" y="520" width="200" height="70" rx="8" fill="#f1f5f9" stroke="#64748b"/>
+<text x="120" y="550" font-size="15" font-weight="600" text-anchor="middle">GitHub</text>
+<text x="120" y="570" font-size="12" text-anchor="middle" fill="#475569">mihailovschi-cloud/timecapsule</text>
+
+<rect x="270" y="50" width="1110" height="940" rx="10" fill="none" stroke="#f59e0b" stroke-width="2"/>
+<text x="285" y="72" font-size="15" font-weight="700" fill="#b45309">AWS Cloud</text>
+<rect x="290" y="85" width="1070" height="890" rx="10" fill="none" stroke="#0ea5e9" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="305" y="107" font-size="14" font-weight="600" fill="#0369a1">Region eu-central-1 (Frankfurt)</text>
+<rect x="310" y="120" width="1030" height="700" rx="10" fill="#f8fafc" stroke="#16a34a" stroke-width="2"/>
+<text x="325" y="143" font-size="15" font-weight="700" fill="#15803d">timecapsule-dev-vpc  10.7.0.0/16</text>
+
+<rect x="296" y="325" width="124" height="56" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="358" y="350" font-size="13" font-weight="700" text-anchor="middle">Internet Gateway</text>
+<text x="358" y="368" font-size="11" text-anchor="middle" fill="#475569">timecapsule-dev-igw</text>
+
+<!-- ALB -->
+<rect x="455" y="150" width="650" height="70" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="780" y="173" font-size="13" font-weight="700" text-anchor="middle" fill="#4338ca">Application Load Balancer: timecapsule-dev-alb (в подсетях public-a и public-b)</text>
+<text x="780" y="190" font-size="11" text-anchor="middle" fill="#475569">слушатель HTTP 80 → целевая группа timecapsule-dev-tg, проверка GET /health</text>
+<text x="780" y="207" font-size="11" text-anchor="middle" fill="#b91c1c">SG: timecapsule-dev-alb-sg (вход 80 из интернета)</text>
+
+<!-- AZ a -->
+<rect x="440" y="235" width="410" height="560" rx="8" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
+<text x="455" y="256" font-size="13" font-weight="600" fill="#475569">Зона eu-central-1a</text>
+<rect x="455" y="262" width="380" height="195" rx="8" fill="#ecfdf5" stroke="#16a34a"/>
+<text x="468" y="280" font-size="12" font-weight="700" fill="#15803d">timecapsule-dev-public-a  10.7.0.0/24</text>
+<rect x="475" y="292" width="340" height="100" rx="8" fill="#fff" stroke="#ea580c" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="645" y="314" font-size="13" font-weight="700" text-anchor="middle">Сервер группы Auto Scaling (1a)</text>
+<text x="645" y="332" font-size="11" text-anchor="middle" fill="#475569">nginx + PHP-FPM, t3.micro, образ timecapsule-dev-app-lab6</text>
+<text x="645" y="348" font-size="11" text-anchor="middle" fill="#475569">роль timecapsule-dev-app-role, без Elastic IP</text>
+<text x="645" y="364" font-size="11" text-anchor="middle" fill="#b91c1c">SG: timecapsule-dev-web-sg (HTTP 80 только из alb-sg)</text>
+<text x="645" y="380" font-size="10" text-anchor="middle" fill="#475569">одинаковые .env и код на всех серверах</text>
+<rect x="455" y="500" width="380" height="285" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+<text x="468" y="518" font-size="12" font-weight="700" fill="#1d4ed8">timecapsule-dev-private-a  10.7.10.0/24</text>
+<text x="468" y="534" font-size="11" fill="#1d4ed8">группа подсетей БД: timecapsule-dev-db-subnets</text>
+<rect x="475" y="560" width="340" height="100" rx="8" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+<text x="645" y="583" font-size="13" font-weight="700" text-anchor="middle" fill="#1d4ed8">Amazon RDS: timecapsule-dev-rds</text>
+<text x="645" y="601" font-size="11" text-anchor="middle" fill="#475569">PostgreSQL 16 · db.t4g.micro · Single-AZ · без публичного IP</text>
+<text x="645" y="618" font-size="11" text-anchor="middle" fill="#b91c1c">SG: timecapsule-dev-rds-sg (вход 5432 из web-sg)</text>
+<text x="645" y="635" font-size="10" text-anchor="middle" fill="#475569">капсулы и пользователи; сессии здесь больше не хранятся</text>
+
+<!-- AZ b -->
+<rect x="870" y="235" width="250" height="560" rx="8" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
+<text x="885" y="256" font-size="13" font-weight="600" fill="#475569">Зона eu-central-1b</text>
+<rect x="885" y="262" width="220" height="195" rx="8" fill="#ecfdf5" stroke="#16a34a"/>
+<text x="895" y="280" font-size="12" font-weight="700" fill="#15803d">timecapsule-dev-public-b</text>
+<text x="895" y="294" font-size="11" fill="#475569">10.7.1.0/24</text>
+<rect x="895" y="300" width="200" height="62" rx="8" fill="#fff" stroke="#ea580c" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="995" y="322" font-size="12" font-weight="700" text-anchor="middle">Сервер группы (1b)</text>
+<text x="995" y="338" font-size="10" text-anchor="middle" fill="#475569">тот же образ и шаблон</text>
+<text x="995" y="352" font-size="10" text-anchor="middle" fill="#b91c1c">SG: timecapsule-dev-web-sg</text>
+<rect x="895" y="378" width="200" height="66" rx="8" fill="#fff" stroke="#334155" stroke-width="1.5"/>
+<text x="995" y="400" font-size="12" font-weight="700" text-anchor="middle">timecapsule-dev-bastion</text>
+<text x="995" y="416" font-size="10" text-anchor="middle" fill="#475569">10.7.1.51, публичный IP</text>
+<text x="995" y="432" font-size="10" text-anchor="middle" fill="#b91c1c">SG: timecapsule-dev-bastion-sg</text>
+<rect x="885" y="500" width="220" height="285" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+<text x="895" y="518" font-size="12" font-weight="700" fill="#1d4ed8">timecapsule-dev-private-b</text>
+<text x="895" y="534" font-size="11" fill="#475569">10.7.11.0/24</text>
+<text x="895" y="550" font-size="11" fill="#1d4ed8">в группе подсетей БД (резерв)</text>
+
+<!-- right column -->
+<rect x="1140" y="160" width="185" height="110" rx="8" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="1232" y="182" font-size="13" font-weight="700" text-anchor="middle" fill="#6d28d9">Route 53</text>
+<text x="1232" y="200" font-size="11" text-anchor="middle">приватная зона timecapsule.internal</text>
+<text x="1232" y="218" font-size="10" text-anchor="middle" fill="#475569">db → CNAME (TTL 60) →</text>
+<text x="1232" y="232" font-size="10" text-anchor="middle" fill="#475569">endpoint timecapsule-dev-rds</text>
+<text x="1232" y="252" font-size="9.5" text-anchor="middle" fill="#64748b">видна только внутри VPC</text>
+<rect x="1140" y="290" width="185" height="215" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="1232" y="312" font-size="13" font-weight="700" text-anchor="middle" fill="#c2410c">Группа Auto Scaling</text>
+<text x="1232" y="330" font-size="11" font-weight="600" text-anchor="middle">timecapsule-dev-asg</text>
+<text x="1232" y="348" font-size="10" text-anchor="middle" fill="#475569">размер 2–4, public-a и public-b</text>
+<text x="1232" y="364" font-size="10" text-anchor="middle" fill="#475569">проверки EC2 и ELB (по /health)</text>
+<text x="1232" y="380" font-size="10" text-anchor="middle" fill="#475569">target tracking:</text>
+<text x="1232" y="394" font-size="10" text-anchor="middle" fill="#475569">ALBRequestCountPerTarget = 50</text>
+<text x="1232" y="412" font-size="10" text-anchor="middle" fill="#475569">шаблон timecapsule-dev-app-lt</text>
+<text x="1232" y="426" font-size="10" text-anchor="middle" fill="#475569">← AMI timecapsule-dev-app-lab6</text>
+<text x="1232" y="446" font-size="10" text-anchor="middle" fill="#475569">регистрирует серверы в целевой</text>
+<text x="1232" y="460" font-size="10" text-anchor="middle" fill="#475569">группе timecapsule-dev-tg</text>
+<text x="1232" y="480" font-size="9.5" text-anchor="middle" fill="#64748b">app-server остановлен,</text>
+<text x="1232" y="493" font-size="9.5" text-anchor="middle" fill="#64748b">Elastic IP освобождён</text>
+<rect x="1140" y="525" width="185" height="140" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+<text x="1232" y="547" font-size="12" font-weight="700" text-anchor="middle" fill="#c2410c">IAM-роль серверов</text>
+<text x="1232" y="563" font-size="10" text-anchor="middle" fill="#475569">timecapsule-dev-app-role</text>
+<text x="1232" y="583" font-size="10" text-anchor="middle" fill="#475569">timecapsule-dev-app-s3</text>
+<text x="1232" y="599" font-size="10" text-anchor="middle" fill="#475569">timecapsule-dev-app-sessions:</text>
+<text x="1232" y="613" font-size="10" text-anchor="middle" fill="#475569">GetItem, PutItem, UpdateItem,</text>
+<text x="1232" y="627" font-size="10" text-anchor="middle" fill="#475569">DeleteItem на таблицу сессий</text>
+<text x="1232" y="648" font-size="9.5" text-anchor="middle" fill="#64748b">ключей доступа нет</text>
+
+<!-- bottom row -->
+<rect x="310" y="866" width="300" height="92" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+<text x="460" y="888" font-size="13" font-weight="700" text-anchor="middle" fill="#a16207">EventBridge Scheduler</text>
+<text x="460" y="905" font-size="10.5" font-weight="600" text-anchor="middle">timecapsule-dev-rds-nightly-stop</text>
+<text x="460" y="921" font-size="10" text-anchor="middle" fill="#475569">каждый день 23:00 (Europe/Chisinau)</text>
+<text x="460" y="936" font-size="10" text-anchor="middle" fill="#475569">→ StopDBInstance</text>
+<rect x="630" y="866" width="330" height="92" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="795" y="888" font-size="13" font-weight="700" text-anchor="middle" fill="#c2410c">Amazon S3 (вне VPC)</text>
+<text x="795" y="905" font-size="11" font-weight="600" text-anchor="middle">timecapsule-dev-uploads-moneyfiend</text>
+<text x="795" y="921" font-size="10" text-anchor="middle" fill="#475569">вложения капсул, префикс uploads/</text>
+<text x="795" y="936" font-size="10" text-anchor="middle" fill="#475569">Block Public Access · только HTTPS</text>
+<rect x="990" y="866" width="360" height="92" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+<text x="1170" y="888" font-size="13" font-weight="700" text-anchor="middle" fill="#b91c1c">Amazon DynamoDB (вне VPC) — новое в ЛР6</text>
+<text x="1170" y="905" font-size="11" font-weight="600" text-anchor="middle">таблица timecapsule-dev-sessions</text>
+<text x="1170" y="921" font-size="10" text-anchor="middle" fill="#475569">ключ id (String), On-demand, TTL по атрибуту expires</text>
+<text x="1170" y="936" font-size="10" text-anchor="middle" fill="#475569">сессии всех пользователей, общие для всех серверов</text>
+
+<!-- arrows -->
+<path d="M220,335 H294" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="228" y="326" font-size="11" fill="#334155">HTTP 80</text>
+<path d="M358,325 V185 H453" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M770,220 V290" stroke="#4f46e5" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M995,220 V298" stroke="#4f46e5" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="778" y="250" font-size="10" fill="#4338ca">HTTP 80</text>
+<path d="M220,185 H190 V232 H1112 V411 H1097" stroke="#7c3aed" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="480" y="227" font-size="11" fill="#6d28d9">SSH 22 (только My IP)</text>
+<path d="M895,411 H850" stroke="#7c3aed" stroke-width="2" fill="none"/>
+<path d="M850,411 V380 H817" stroke="#7c3aed" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M995,378 V364" stroke="#7c3aed" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="830" y="428" font-size="10" fill="#6d28d9" text-anchor="end">SSH</text>
+<path d="M780,392 V558" stroke="#0f766e" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<text x="772" y="470" font-size="10" text-anchor="end" fill="#0f766e">PostgreSQL 5432</text>
+<text x="772" y="482" font-size="10" text-anchor="end" fill="#0f766e">db.timecapsule.internal</text>
+<path d="M358,381 V555 H222" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="232" y="547" font-size="11" fill="#334155">git pull (HTTPS)</text>
+<path d="M815,305 H862 V864" stroke="#dc2626" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="858" y="700" font-size="10" text-anchor="end" fill="#b91c1c">PutObject, DeleteObject</text>
+<path d="M1095,312 H1128 V864" stroke="#dc2626" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="1124" y="700" font-size="10" text-anchor="end" fill="#b91c1c">чтение и запись сессии</text>
+<text x="1124" y="712" font-size="10" text-anchor="end" fill="#b91c1c">(HTTPS, роль EC2)</text>
+<path d="M460,864 V662" stroke="#ca8a04" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#a)"/>
+<path d="M630,945 H620 V975 H245 V362 H222" stroke="#16a34a" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="260" y="968" font-size="11" fill="#15803d">GetObject по подписанному URL (HTTPS, 5 минут), браузер переходит по 302-редиректу</text>
+
+<text x="20" y="1012" font-size="11" fill="#64748b">Сессия хранится в DynamoDB, а не в файле сервера, поэтому любой сервер группы продолжает сессию пользователя. app-server и Elastic IP больше не используются.</text>
+<text x="20" y="1028" font-size="11" fill="#64748b">Пунктирная рамка: серверы, управляемые группой Auto Scaling. Пунктир EventBridge: расписание остановки БД.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpiZWEyOGEzZi1jNzFkLTRlMDgtOGUwMC1lNzdlZTA4ODc1MDQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaBv/zzn66B2q+GJe31iH0IMAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5Zjk3MzEwYS00NGMxLTRmOGMtYWRkNi1jYTA1NWJjYmI5ODNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo+ezqcU9HmyhpwJiZcGJJHgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggCfR2Ptu6WCUY0IZu9HoS8EvKhfDsF43Mz26bLfFxJUqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaH+6OhIsRpntoP/Y72tsupIAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIB/uRlhlXwqz7JcpdMlY/g4v6WLU3jpaAeF/VRtXXIKhZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTs1Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmJlYTI4YTNmLWM3MWQtNGUwOC04ZTAwLWU3N2VlMDg4NzUwNC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmI3MmYxMTAwLTE2NzgtNDJlMi05YjM2LWU0OTQ4NjQ4YjVhY3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAJ9HY+27pYJRjQhm70ehLwS8qF8OwXjczPbpst8XElSqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggPua7Mq+o9i1Qhtagw0ywfowuzuaulddulxwLWmQ8/biiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggzqZu7iywOMw1Hx9k33D08aXUsmHfp47ALmspsa4jm350Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQBQ3KOvsudmFdGZxENSnrreAuGWTxE/Kpd+1cJBTQbrQDAMc3iI9vtn5w9ssv0uZsyjj2DGLdsAHcfrhYHNwC7k=</c2pa:manifest></metadata></svg>
